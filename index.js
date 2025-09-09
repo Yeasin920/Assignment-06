@@ -6,9 +6,9 @@ const cartContainer = document.getElementById("right-section");
 
 let cart = [];
 
-/* -------------------------
-   1. Load Categories
-------------------------- */
+
+  // 1. Load Categories
+
 async function loadCategories() {
   try {
     toggleSpinner(true);
@@ -27,7 +27,7 @@ async function loadCategories() {
     categories.forEach(cat => {
       const btn = document.createElement("button");
       btn.className =
-        "btn btn-wide bg-green-100 hover:bg-green-300 text-[#15803D] rounded-md block";
+        "btn btn-wide categryTree bg-green-100 hover:bg-green-300 text-[#15803D] rounded-md block";
       btn.innerText = cat.category_name;
       btn.onclick = () => loadCategoryTrees(cat.category_id, btn);
 
@@ -69,7 +69,7 @@ async function loadCategoryTrees(id, btn) {
     toggleSpinner(true);
     const res = await fetch(`${BASE_URL}/category/${id}`);
     const data = await res.json();
-    displayCards(data.data);
+    displayCards(data.plants);
   } catch (err) {
     console.error("Error loading category trees:", err);
   } finally {
